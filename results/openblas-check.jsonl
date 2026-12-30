@@ -1,0 +1,4 @@
+{"rep": 1, "runtime": "openblas-build", "workers": 2, "threads": 1, "clients": 16, "policy": "default", "profiled": false, "rps": 5.75, "p50_ms": 2816.1927639998794, "p99_ms": 2826.027978550019, "n": 46}
+{"rep": 1, "runtime": "openblas-build", "workers": 2, "threads": 1, "clients": 16, "policy": "openblas-1-thread", "profiled": false, "rps": 328.375, "p50_ms": 47.04768099963985, "p99_ms": 64.3758355002319, "n": 2627}
+{"rep": 1, "runtime": "openblas-build", "workers": 1, "threads": 2, "clients": 16, "policy": "default", "profiled": false, "rps": 7.75, "p50_ms": 2047.9869444998258, "p99_ms": 2048.2408557298913, "n": 62}
+{"rep": 1, "runtime": "openblas-build", "workers": 1, "threads": 2, "clients": 16, "policy": "openblas-1-thread", "profiled": false, "rps": 171.875, "p50_ms": 92.2806340004172, "p99_ms": 117.06217937962718, "n": 1375}

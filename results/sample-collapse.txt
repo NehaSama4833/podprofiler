@@ -1,0 +1,32 @@
+/sys/fs/cgroup/unified/serving  6.00s  61 threads
+
+where thread time went
+  on a CPU                12.006s    3.3%
+  waiting for a CPU       12.088s    3.3%
+  sleeping               339.993s   93.4%
+  uninterruptible          0.000s    0.0%
+  unknown                  0.007s    0.0%
+
+context switches    136 voluntary, 4074 preempted
+page faults         28
+run queue waits     p50 < 4.096ms, p99 < 4.096ms
+
+blocked, by system call
+    225.955s       80 times  futex
+     96.043s       46 times  poll
+      6.003s        4 times  read
+      6.003s        1 times  clock_nanosleep
+      5.988s       60 times  write
+
+busiest threads
+      TID     PID COMM                on CPU   waiting  sleeping   faults
+    20097   20089 python              3.033s    2.970s    0.000s        0
+    20088   20088 python              2.967s    3.036s    0.000s        2
+    20095   20088 python              3.030s    2.971s    0.000s        0
+    20089   20089 python              2.964s    3.036s    0.000s        2
+    20101   20085 python              0.004s    0.011s    5.988s        1
+    20137   20088 python              0.000s    0.008s    5.995s        1
+    20143   20088 python              0.000s    0.008s    5.995s        1
+    20152   20088 python              0.000s    0.008s    4.940s       10
+    20145   20088 python              0.000s    0.004s    5.999s        1
+    20126   20088 python              0.000s    0.004s    5.999s        0

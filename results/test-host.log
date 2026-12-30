@@ -1,0 +1,29 @@
+kernel: 6.18.44-fc-v5796
+=== RUN   TestOnCPUAndWaitingMatchSchedstat
+    profiler_test.go:123: on CPU: profiler 500.1 ms, kernel 499.5 ms
+    profiler_test.go:124: waiting: profiler 500.1 ms, kernel 500.1 ms
+    profiler_test.go:123: on CPU: profiler 503.8 ms, kernel 503.6 ms
+    profiler_test.go:124: waiting: profiler 500.3 ms, kernel 500.2 ms
+--- PASS: TestOnCPUAndWaitingMatchSchedstat (1.05s)
+=== RUN   TestAloneOnACPUBarelyWaits
+    profiler_test.go:138: on CPU: profiler 500.2 ms, kernel 500.0 ms
+    profiler_test.go:139: waiting: profiler 0.2 ms, kernel 0.1 ms
+--- PASS: TestAloneOnACPUBarelyWaits (0.55s)
+=== RUN   TestSleepIsAttributedToTheSystemCall
+    profiler_test.go:155: clock_nanosleep: 506.2 ms in 50 sleeps
+--- PASS: TestSleepIsAttributedToTheSystemCall (0.55s)
+=== RUN   TestBlockingReadIsAttributed
+    profiler_test.go:164: read: 203.3 ms in 20 sleeps
+--- PASS: TestBlockingReadIsAttributed (0.25s)
+=== RUN   TestPageFaultsMatchGetrusage
+    profiler_test.go:175: page faults: profiler 20028, kernel 20033, pages touched 20000
+--- PASS: TestPageFaultsMatchGetrusage (0.08s)
+=== RUN   TestThreadAlreadyAsleepIsCounted
+    profiler_test.go:255: window 1000 ms: sleeping 1000 ms, in clock_nanosleep 1000 ms
+--- PASS: TestThreadAlreadyAsleepIsCounted (4.00s)
+=== RUN   TestChildCgroupsAreCountedAndOthersAreNot
+--- PASS: TestChildCgroupsAreCountedAndOthersAreNot (2.05s)
+=== RUN   TestCPUQuotaShowsUpAsWaiting
+    profiler_test.go:288: no cgroup v2 cpu controller here; run this in the VM
+--- SKIP: TestCPUQuotaShowsUpAsWaiting (0.00s)
+PASS

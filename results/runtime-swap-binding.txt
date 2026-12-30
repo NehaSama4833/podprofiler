@@ -1,0 +1,4 @@
+python:
+  GOMP_parallel: torch/lib/libtorch_cpu.so -> torch/lib/libgomp.so.1
+python-libomp:
+  GOMP_parallel: torch/lib/libtorch_cpu.so -> /opt/torchenv/lib/libomp.so

@@ -1,0 +1,31 @@
+kernel: 6.8.0-163-generic
+=== RUN   TestOnCPUAndWaitingMatchSchedstat
+    profiler_test.go:123: on CPU: profiler 508.5 ms, kernel 504.2 ms
+    profiler_test.go:124: waiting: profiler 510.9 ms, kernel 508.1 ms
+    profiler_test.go:123: on CPU: profiler 509.1 ms, kernel 503.6 ms
+    profiler_test.go:124: waiting: profiler 511.6 ms, kernel 507.6 ms
+--- PASS: TestOnCPUAndWaitingMatchSchedstat (1.96s)
+=== RUN   TestAloneOnACPUBarelyWaits
+    profiler_test.go:138: on CPU: profiler 503.9 ms, kernel 501.7 ms
+    profiler_test.go:139: waiting: profiler 0.5 ms, kernel 1.0 ms
+--- PASS: TestAloneOnACPUBarelyWaits (1.18s)
+=== RUN   TestSleepIsAttributedToTheSystemCall
+    profiler_test.go:155: clock_nanosleep: 515.5 ms in 50 sleeps
+--- PASS: TestSleepIsAttributedToTheSystemCall (1.15s)
+=== RUN   TestBlockingReadIsAttributed
+    profiler_test.go:164: read: 209.1 ms in 20 sleeps
+--- PASS: TestBlockingReadIsAttributed (0.79s)
+=== RUN   TestPageFaultsMatchGetrusage
+    profiler_test.go:175: page faults: profiler 20030, kernel 20032, pages touched 20000
+--- PASS: TestPageFaultsMatchGetrusage (0.91s)
+=== RUN   TestThreadAlreadyAsleepIsCounted
+    profiler_test.go:255: window 1021 ms: sleeping 1021 ms, in clock_nanosleep 1021 ms
+--- PASS: TestThreadAlreadyAsleepIsCounted (4.02s)
+=== RUN   TestChildCgroupsAreCountedAndOthersAreNot
+--- PASS: TestChildCgroupsAreCountedAndOthersAreNot (2.58s)
+=== RUN   TestCPUQuotaShowsUpAsWaiting
+    profiler_test.go:303: on CPU: profiler 1033.1 ms, kernel 1029.3 ms
+    profiler_test.go:304: waiting: profiler 993 ms, schedstat 995 ms
+    profiler_test.go:308: cpu.stat: throttled 20 of 23 periods, 991 ms
+--- PASS: TestCPUQuotaShowsUpAsWaiting (4.61s)
+PASS
